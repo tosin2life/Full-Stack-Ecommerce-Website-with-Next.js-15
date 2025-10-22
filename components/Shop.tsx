@@ -79,7 +79,8 @@ const Shop = ({ categories, brands, products }: ShopProps) => {
       });
 
       setFilteredProducts(data);
-      // console.log(data);
+      console.log("Fetched products:", data);
+      console.log("First product categories:", data?.[0]?.categories);
     } catch (error) {
       console.error("Error fetching products:", error);
     } finally {

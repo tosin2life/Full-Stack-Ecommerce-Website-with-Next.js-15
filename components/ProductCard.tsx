@@ -62,10 +62,22 @@ export default function ProductCard({ product }: { product: Product }) {
         <AddToWishlistButton product={product} className="text-red" />
       </div>
       <div className="p-3 flex flex-col gap-2">
-        {product?.categories && (
+        {product?.categories && product.categories.length > 0 && (
           <p className="uppercase text-xs text-shop_light_text line-clamp-1">
             {product.categories
-              .map((category) => category.title || category.name)
+              .map((category) => {
+                // Handle populated categories with title property
+                if (
+                  category &&
+                  typeof category === "object" &&
+                  "title" in category
+                ) {
+                  return category.title;
+                }
+                // Handle reference categories (fallback)
+                return "Category";
+              })
+              .filter((title) => title !== "Category") // Remove fallback entries
               .join(", ")}
           </p>
         )}
