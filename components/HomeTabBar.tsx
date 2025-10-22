@@ -1,0 +1,32 @@
+import React from "react";
+import { productType } from "@/constants/data";
+import Link from "next/link";
+
+interface HomeTabBarProps {
+  selectedTab: string;
+  onTabSelect: (tab: string) => void;
+}
+
+export default function HomeTabBar({
+  selectedTab,
+  onTabSelect,
+}: HomeTabBarProps) {
+  return (
+    <div className="flex items-center justify-between flex-wrap gap-5 ">
+      <div className="flex items-center gap-3 text-sm font-semibold">
+        {productType.map((item) => (
+          <button
+            key={item.title}
+            onClick={() => onTabSelect(item?.title)}
+            className={`border border-shop_light_green/30 px-4 py-1.5 md:px-6 md:py-2 rounded-full hover:bg-shop_light_green hover:border-shop_light_green hover:text-white hoverEffect ${selectedTab === item.title ? "bg-shop_light_green text-white border-shop_light_green" : "bg-shop_light_green/20"} `}
+          >
+            {item.title}
+          </button>
+        ))}
+      </div>
+      <div>
+        <Link href={"/shop"}>See all</Link>
+      </div>
+    </div>
+  );
+}
