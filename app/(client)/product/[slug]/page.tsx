@@ -60,6 +60,7 @@ export default async function SingleProductPage({
           <FavoriteButton
             showProductCount={true}
             productCount={product?.stock as number}
+            product={product}
           />
         </div>
         <ProductCharacteristics product={product} />

@@ -66,6 +66,10 @@ export default function ProductCard({ product }: { product: Product }) {
           <p className="uppercase text-xs text-shop_light_text line-clamp-1">
             {product.categories
               .map((category) => {
+                // Handle when categories are strings (from ProductGrid query)
+                if (typeof category === "string") {
+                  return category;
+                }
                 // Handle populated categories with title property
                 if (
                   category &&
@@ -75,9 +79,9 @@ export default function ProductCard({ product }: { product: Product }) {
                   return category.title;
                 }
                 // Handle reference categories (fallback)
-                return "Category";
+                return null;
               })
-              .filter((title) => title !== "Category") // Remove fallback entries
+              .filter((title) => title !== null) // Remove fallback entries
               .join(", ")}
           </p>
         )}

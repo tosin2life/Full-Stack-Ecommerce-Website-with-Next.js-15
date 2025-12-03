@@ -7,8 +7,20 @@ import {
   ALL_CATEGORIES,
   PRODUCT_BY_SLUG,
   BRAND_BY_SLUG,
+  ADDRESSES_BY_EMAIL,
+  GET_ALL_BLOGS,
+  GET_BLOG_BY_SLUG,
+  BLOG_CATEGORIES_ALL,
+  GET_OTHER_BLOGS,
 } from "./query";
-import { Blog, Brand, Category, Product } from "@/sanity.types";
+import {
+  Address,
+  Blog,
+  Brand,
+  Category,
+  Product,
+  Blogcategory,
+} from "@/sanity.types";
 
 export async function getCategories(): Promise<
   (Category & { productCount: number })[]
@@ -72,5 +84,56 @@ export async function getBrandBySlug(slug: string): Promise<Brand | null> {
   } catch (error) {
     console.error("Error fetching brand by slug:", error);
     return null;
+  }
+}
+
+// NEW: Fetch addresses by user email
+export async function getAddressesByEmail(email: string): Promise<Address[]> {
+  try {
+    return await client.fetch(ADDRESSES_BY_EMAIL, { email });
+  } catch (error) {
+    console.error("Error fetching addresses:", error);
+    return [];
+  }
+}
+
+export async function getAllBlogs(): Promise<Blog[]> {
+  try {
+    return client.fetch(GET_ALL_BLOGS);
+  } catch (error) {
+    console.error("Error fetching all blogs:", error);
+    return [];
+  }
+}
+
+export async function getBlogBySlug(slug: string): Promise<Blog | null> {
+  try {
+    return await client.fetch(GET_BLOG_BY_SLUG, { slug });
+  } catch (error) {
+    console.error("Error fetching blog by slug:", error);
+    return null;
+  }
+}
+
+// Get all blog categories
+export async function getBlogCategories(): Promise<Blogcategory[]> {
+  try {
+    return await client.fetch(BLOG_CATEGORIES_ALL);
+  } catch (error) {
+    console.error("Error fetching blog categories:", error);
+    return [];
+  }
+}
+
+// Get other blogs (excluding current blog)
+export async function getOtherBlogs(
+  currentSlug: string,
+  limit: number = 3
+): Promise<Blog[]> {
+  try {
+    return await client.fetch(GET_OTHER_BLOGS, { currentSlug, limit });
+  } catch (error) {
+    console.error("Error fetching other blogs:", error);
+    return [];
   }
 }
